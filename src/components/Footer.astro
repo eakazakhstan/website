@@ -29,9 +29,9 @@ const year = new Date().getFullYear();
 		<div>
 			<h2 class="col-title">Global EA</h2>
 			<ul>
-				<li><a href="https://www.effectivealtruism.org/" rel="noopener">effectivealtruism.org</a></li>
-				<li><a href="https://forum.effectivealtruism.org/" rel="noopener">EA Forum</a></li>
-				<li><a href="https://www.effectivealtruism.org/virtual-programs" rel="noopener">Virtual Programs</a></li>
+				<li><a href="https://www.effectivealtruism.org/" target="_blank" rel="noopener noreferrer">effectivealtruism.org</a></li>
+				<li><a href="https://forum.effectivealtruism.org/" target="_blank" rel="noopener noreferrer">EA Forum</a></li>
+				<li><a href="https://www.effectivealtruism.org/virtual-programs" target="_blank" rel="noopener noreferrer">Virtual Programs</a></li>
 			</ul>
 		</div>
 
@@ -47,7 +47,7 @@ const year = new Date().getFullYear();
 						)}
 						{activeSocials.map((s) => (
 							<li>
-								<a href={s.href} rel="noopener">
+								<a href={s.href} target="_blank" rel="noopener noreferrer">
 									{s.label}
 								</a>
 							</li>

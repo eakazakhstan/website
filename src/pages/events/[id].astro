@@ -36,7 +36,7 @@ const isPast = (endDate ?? date).getTime() < Date.now();
 				</dl>
 				{
 					registrationUrl && !isPast && (
-						<a class="btn btn-primary" href={registrationUrl} rel="noopener">
+						<a class="btn btn-primary" href={registrationUrl} target="_blank" rel="noopener noreferrer">
 							Register <Icon name="arrow-up-right" />
 						</a>
 					)
