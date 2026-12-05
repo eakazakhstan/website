@@ -1,0 +1,131 @@
+---
+import Logo from './Logo.astro';
+import { site, activeSocials } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer on-dark">
+	<div class="container grid">
+		<div class="brand">
+			<Logo variant="white" height={32} />
+			<p class="place">Kazakhstan</p>
+			<p class="blurb">{site.description}</p>
+		</div>
+
+		<nav aria-label="Footer">
+			<h2 class="col-title">Explore</h2>
+			<ul>
+				{
+					site.nav.map((item) => (
+						<li>
+							<a href={item.href}>{item.label}</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+
+		<div>
+			<h2 class="col-title">Global EA</h2>
+			<ul>
+				<li><a href="https://www.effectivealtruism.org/" rel="noopener">effectivealtruism.org</a></li>
+				<li><a href="https://forum.effectivealtruism.org/" rel="noopener">EA Forum</a></li>
+				<li><a href="https://www.effectivealtruism.org/virtual-programs" rel="noopener">Virtual Programs</a></li>
+			</ul>
+		</div>
+
+		{
+			(site.contact.email || activeSocials.length > 0) && (
+				<div>
+					<h2 class="col-title">Contact</h2>
+					<ul>
+						{site.contact.email && (
+							<li>
+								<a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+							</li>
+						)}
+						{activeSocials.map((s) => (
+							<li>
+								<a href={s.href} rel="noopener">
+									{s.label}
+								</a>
+							</li>
+						))}
+					</ul>
+				</div>
+			)
+		}
+	</div>
+	<div class="container legal">
+		<p>© {year} {site.name}. A local group of the effective altruism community.</p>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		padding-top: clamp(3.5rem, 6vw, 5rem);
+	}
+	.grid {
+		display: grid;
+		gap: 2.5rem;
+		grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+	}
+	.brand img {
+		height: 32px;
+		width: auto;
+	}
+	.place {
+		margin: 0.75rem 0 1.25rem;
+		font-weight: 500;
+		font-size: 1.05rem;
+	}
+	.blurb {
+		max-width: 26rem;
+		color: var(--text-muted);
+		font-size: var(--step--1);
+	}
+	.col-title {
+		margin-bottom: 1rem;
+		font-family: var(--font-sans);
+		font-size: var(--step--1);
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--text-muted);
+	}
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	li + li {
+		margin-top: 0.6rem;
+	}
+	a {
+		text-decoration: none;
+		font-size: var(--step--1);
+	}
+	a:hover {
+		text-decoration: underline;
+		text-decoration-color: var(--ea-tropical-teal);
+	}
+	.legal {
+		margin-top: 3.5rem;
+		padding-block: 1.5rem;
+		border-top: 1px solid color-mix(in srgb, var(--ea-cream) 18%, transparent);
+		font-size: 0.8125rem;
+		color: var(--text-muted);
+	}
+	.legal p {
+		margin: 0;
+	}
+	@media (max-width: 52rem) {
+		.grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.brand {
+			grid-column: 1 / -1;
+		}
+	}
+</style>

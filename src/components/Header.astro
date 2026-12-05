@@ -1,0 +1,181 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+const path = Astro.url.pathname;
+---
+
+<header class="site-header">
+	<div class="container bar">
+		<a href="/" class="brand" aria-label={`${site.name} — home`}>
+			<Logo height={30} class="brand-logo" />
+			<span class="brand-place">Kazakhstan</span>
+		</a>
+
+		<button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+			<span class="icon-open"><Icon name="menu" size={24} /></span>
+			<span class="icon-close"><Icon name="close" size={24} /></span>
+			<span class="visually-hidden">Menu</span>
+		</button>
+
+		<nav id="site-nav" aria-label="Main">
+			<ul>
+				{
+					site.nav.map((item) => (
+						<li>
+							<a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>
+								{item.label}
+							</a>
+						</li>
+					))
+				}
+				<li class="nav-cta">
+					<a class="btn btn-primary" href="/get-involved/#join">Join us</a>
+				</li>
+			</ul>
+		</nav>
+	</div>
+</header>
+
+<script>
+	const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+	const header = document.querySelector('.site-header');
+	toggle?.addEventListener('click', () => {
+		const open = toggle.getAttribute('aria-expanded') === 'true';
+		toggle.setAttribute('aria-expanded', String(!open));
+		header?.classList.toggle('is-open', !open);
+	});
+</script>
+
+<style>
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 50;
+		background: color-mix(in srgb, var(--ea-cream) 92%, transparent);
+		backdrop-filter: saturate(1.4) blur(10px);
+		border-bottom: 1px solid var(--ea-line);
+	}
+	.bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
+		min-height: 4.5rem;
+	}
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 0.85rem;
+		text-decoration: none;
+		color: var(--ea-ink);
+	}
+	.brand-logo {
+		height: 30px;
+		width: auto;
+	}
+	/* Group name sits after a divider, outside the lockup's clearspace */
+	.brand-place {
+		padding-left: 0.85rem;
+		border-left: 1.5px solid var(--ea-line);
+		font-weight: 500;
+		font-size: 1.05rem;
+		line-height: 1.6rem;
+		color: var(--ea-ink);
+	}
+	nav ul {
+		display: flex;
+		align-items: center;
+		gap: 0.25rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	nav a:not(.btn) {
+		display: block;
+		padding: 0.5rem 0.85rem;
+		border-radius: 999px;
+		font-size: var(--step--1);
+		font-weight: 500;
+		color: var(--ea-ink);
+		text-decoration: none;
+	}
+	nav a:not(.btn):hover {
+		background: color-mix(in srgb, var(--ea-ink) 6%, transparent);
+	}
+	nav a[aria-current='page'] {
+		background: color-mix(in srgb, var(--ea-tropical-teal) 18%, transparent);
+	}
+	.nav-cta {
+		margin-left: 0.5rem;
+	}
+	.menu-toggle {
+		display: none;
+		background: none;
+		border: 0;
+		padding: 0.5rem;
+		margin-right: -0.5rem;
+		color: var(--ea-ink);
+		cursor: pointer;
+	}
+	.icon-close {
+		display: none;
+	}
+
+	@media (max-width: 52rem) {
+		.menu-toggle {
+			display: block;
+		}
+		nav {
+			display: none;
+			position: absolute;
+			inset: 100% 0 auto;
+			background: var(--ea-cream);
+			border-bottom: 1px solid var(--ea-line);
+			padding: 0.75rem var(--gutter) 1.5rem;
+		}
+		nav ul {
+			flex-direction: column;
+			align-items: stretch;
+		}
+		nav a:not(.btn) {
+			padding: 0.85rem 0.5rem;
+			font-size: var(--step-0);
+			border-radius: 0.5rem;
+		}
+		.nav-cta {
+			margin: 0.75rem 0 0;
+		}
+		.nav-cta .btn {
+			width: 100%;
+			justify-content: center;
+		}
+		.is-open nav {
+			display: block;
+		}
+		.is-open .icon-open {
+			display: none;
+		}
+		.is-open .icon-close {
+			display: inline;
+		}
+	}
+	@media (max-width: 30rem) {
+		.bar {
+			gap: 0.75rem;
+		}
+		.brand {
+			gap: 0.6rem;
+			min-width: 0;
+		}
+		.brand-logo {
+			height: 22px;
+		}
+		.brand-place {
+			padding-left: 0.6rem;
+			font-size: 0.875rem;
+			line-height: 1.3rem;
+		}
+	}
+</style>
