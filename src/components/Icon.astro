@@ -1,0 +1,36 @@
+---
+/**
+ * Minimal line icons for wayfinding only (brand rule: never decorative).
+ * 1.5px stroke, rounded joins/terminals to match the guideline icon style.
+ * Swap for Font Awesome 7 Pro Light if the group has a licence.
+ */
+interface Props {
+	name: 'arrow-right' | 'arrow-up-right' | 'calendar' | 'pin' | 'menu' | 'close';
+	size?: number;
+}
+const { name, size = 18 } = Astro.props;
+
+const paths: Record<Props['name'], string> = {
+	'arrow-right': 'M4 12h15M13 6l6 6-6 6',
+	'arrow-up-right': 'M7 17 17 7M8 7h9v9',
+	calendar: 'M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5zM4 10.5h16M8.5 3.5v4M15.5 3.5v4',
+	pin: 'M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+	menu: 'M4 7h16M4 12h16M4 17h16',
+	close: 'M6 6l12 12M18 6 6 18',
+};
+---
+
+<svg
+	width={size}
+	height={size}
+	viewBox="0 0 24 24"
+	fill="none"
+	stroke="currentColor"
+	stroke-width="1.5"
+	stroke-linecap="round"
+	stroke-linejoin="round"
+	aria-hidden="true"
+	style="display:inline-block;flex-shrink:0"
+>
+	<path d={paths[name]}></path>
+</svg>

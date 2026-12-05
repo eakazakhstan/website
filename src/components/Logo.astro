@@ -1,0 +1,29 @@
+---
+/**
+ * Official Effective Altruism lockup (assembled from guidelines.effectivealtruism.org).
+ * Do not recolour, outline, stretch or rearrange. Keep one symbol-width of clearspace.
+ */
+interface Props {
+	variant?: 'horizontal' | 'stacked' | 'white' | 'symbol';
+	height?: number;
+	class?: string;
+}
+const { variant = 'horizontal', height = 32, class: className } = Astro.props;
+
+const files = {
+	horizontal: { src: '/brand/ea-logo.svg', ratio: 1000 / 130.719 },
+	stacked: { src: '/brand/ea-logo-stacked.svg', ratio: 1000 / 324.607 },
+	white: { src: '/brand/ea-logo-white.svg', ratio: 1000 / 130.435 },
+	symbol: { src: '/brand/ea-symbol.svg', ratio: 84.7 / 132.7 },
+};
+const { src, ratio } = files[variant];
+---
+
+<img
+	src={src}
+	alt="Effective Altruism"
+	height={height}
+	width={Math.round(height * ratio)}
+	class={className}
+	decoding="async"
+/>
