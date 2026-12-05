@@ -1,0 +1,74 @@
+---
+import { site } from '../../data/site';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import EventCard from '../../components/EventCard.astro';
+import { getEvents } from '../../lib/events';
+
+const { upcoming, past } = await getEvents();
+---
+
+<Base title="Events" description="Upcoming meetups, talks and reading groups from Effective Altruism Kazakhstan.">
+	<PageHeader
+		eyebrow="Events"
+		title="Meet the community"
+		lede="Meetups, talks, reading groups and socials, in person and online. Everyone is welcome, and no background is needed."
+	/>
+
+	<section class="section">
+		<div class="container">
+			<h2 class="list-title">Upcoming</h2>
+			{
+				upcoming.length > 0 ? (
+					<div class="list">
+						{upcoming.map((e) => (
+							<EventCard event={e} />
+						))}
+					</div>
+				) : (
+					<p class="empty">
+						Our first events are being planned. Follow us on{' '}
+						<a href={site.contact.telegram} rel="noopener">Telegram</a> or{' '}
+						<a href={site.contact.instagram} rel="noopener">Instagram</a> (@eakazakhstan) to hear about them first.
+					</p>
+				)
+			}
+
+			{
+				past.length > 0 && (
+					<>
+						<h2 class="list-title past-title">Past events</h2>
+						<div class="list past">
+							{past.map((e) => (
+								<EventCard event={e} />
+							))}
+						</div>
+					</>
+				)
+			}
+		</div>
+	</section>
+</Base>
+
+<style>
+	.list-title {
+		font-size: var(--step-2);
+		margin-bottom: 1.5rem;
+	}
+	.past-title {
+		margin-top: 4rem;
+	}
+	.list {
+		display: grid;
+		gap: 1rem;
+	}
+	.past {
+		opacity: 0.8;
+	}
+	.empty {
+		padding: 2rem;
+		border: 1.5px dashed var(--ea-line);
+		border-radius: var(--radius);
+		color: var(--text-muted);
+	}
+</style>

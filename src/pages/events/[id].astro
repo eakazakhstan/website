@@ -1,0 +1,97 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { getEvents, formatFull } from '../../lib/events';
+
+export async function getStaticPaths() {
+	const { all } = await getEvents();
+	return all.map((event) => ({ params: { id: event.id }, props: { event } }));
+}
+
+const { event } = Astro.props;
+const { title, date, endDate, city, venue, format, summary, registrationUrl } = event.data;
+const { Content } = await render(event);
+const isPast = (endDate ?? date).getTime() < Date.now();
+---
+
+<Base title={title} description={summary}>
+	<article>
+		<header class="head">
+			<div class="container">
+				<a class="back" href="/events/">← All events</a>
+				<h1>{title}</h1>
+				<dl class="facts">
+					<div>
+						<dt><Icon name="calendar" size={16} /> When</dt>
+						<dd>
+							<time datetime={date.toISOString()}>{formatFull(date)}</time>
+							{endDate && <> – {formatFull(endDate)}</>}
+						</dd>
+					</div>
+					<div>
+						<dt><Icon name="pin" size={16} /> Where</dt>
+						<dd>{venue && venue !== 'TBA' ? `${venue}, ${city}` : city} · {format}</dd>
+					</div>
+				</dl>
+				{
+					registrationUrl && !isPast && (
+						<a class="btn btn-primary" href={registrationUrl} rel="noopener">
+							Register <Icon name="arrow-up-right" />
+						</a>
+					)
+				}
+			</div>
+		</header>
+		<div class="container section body">
+			<div class="prose">
+				<p class="lede">{summary}</p>
+				<Content />
+			</div>
+		</div>
+	</article>
+</Base>
+
+<style>
+	.head {
+		padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 4vw, 3rem);
+		background: var(--ea-sand);
+		border-bottom: 1px solid var(--ea-line);
+	}
+	.back {
+		display: inline-block;
+		margin-bottom: 1.5rem;
+		font-size: var(--step--1);
+		font-weight: 500;
+	}
+	h1 {
+		font-size: var(--step-3);
+		max-width: 24ch;
+	}
+	.facts {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem 3rem;
+		margin: 1.5rem 0 2rem;
+	}
+	dt {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-size: 0.8125rem;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--text-muted);
+	}
+	dd {
+		margin: 0.25rem 0 0;
+		font-weight: 500;
+	}
+	.body {
+		padding-top: clamp(2rem, 5vw, 4rem);
+	}
+	.lede {
+		margin-bottom: 1.5rem;
+	}
+</style>
