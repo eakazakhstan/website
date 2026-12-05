@@ -1,0 +1,201 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import { site, activeSocials } from '../data/site';
+
+const hasContact = Boolean(site.contact.email || activeSocials.length);
+
+const steps = [
+	{
+		id: 'join',
+		title: 'Join the community',
+		text: 'Follow our Telegram channel to hear about our first events, reading groups and news as soon as they’re announced.',
+		action: site.contact.telegram
+			? { label: 'Follow on Telegram', href: site.contact.telegram, external: true }
+			: { label: 'See upcoming events', href: '/events/', external: false },
+	},
+	{
+		id: 'program',
+		title: 'Take the Introductory Program',
+		text: 'Eight weeks of short readings and a weekly small-group discussion, led by an experienced facilitator. It’s free, and you can join online from anywhere.',
+		action: { label: 'Apply for the program', href: 'https://www.effectivealtruism.org/virtual-programs', external: true },
+	},
+	{
+		id: 'events',
+		title: 'Come to an event',
+		text: 'Meetups, talks, reading groups and socials. A relaxed way to see what effective altruism is like in practice.',
+		action: { label: 'Browse events', href: '/events/', external: false },
+	},
+	{
+		id: 'careers',
+		title: 'Plan a high-impact career',
+		text: 'Your career is likely your biggest opportunity to do good. Read the 80,000 Hours guide, apply for free one-to-one advice, or talk it through with one of us.',
+		action: { label: 'Read the career guide', href: 'https://80000hours.org/career-guide/', external: true },
+	},
+	{
+		id: 'giving',
+		title: 'Give effectively',
+		text: 'Learn how to find highly effective charities, and consider pledging a share of your income to them.',
+		action: { label: 'Giving What We Can', href: 'https://www.givingwhatwecan.org/', external: true },
+	},
+];
+---
+
+<Base title="Get involved" description="Ways to get involved with Effective Altruism Kazakhstan: join the community, take the Introductory Program, attend events and plan an impactful career.">
+	<PageHeader
+		eyebrow="Get involved"
+		title="Find your way in"
+		lede="There’s no single path into effective altruism. Start wherever suits you. Most people begin with a conversation or a reading group."
+	/>
+
+	<section class="section">
+		<div class="container">
+			<ol class="steps">
+				{
+					steps.map((s, i) => (
+						<li id={s.id}>
+							<span class="n">{i + 1}</span>
+							<div>
+								<h2>{s.title}</h2>
+								<p>{s.text}</p>
+								<a
+									class="btn btn-ghost"
+									href={s.action.href}
+									rel={s.action.external ? 'noopener' : undefined}
+								>
+									{s.action.label}
+									<Icon name={s.action.external ? 'arrow-up-right' : 'arrow-right'} />
+								</a>
+							</div>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+	</section>
+
+	<section class="section on-dark" id="contact" aria-labelledby="contact-title">
+		<div class="container contact">
+			<div>
+				<span class="eyebrow">Contact</span>
+				<h2 id="contact-title">Say hello</h2>
+				<p class="lede">
+					Want to help organise, give a talk, partner with us or just ask a question? We’d be glad to hear from
+					you.
+				</p>
+			</div>
+			<div class="channels">
+				{
+					hasContact ? (
+						<ul>
+							{site.contact.email && (
+								<li>
+									<a href={`mailto:${site.contact.email}`}>
+										<span class="label">Email</span>
+										<span>{site.contact.email}</span>
+									</a>
+								</li>
+							)}
+							{activeSocials.map((s) => (
+								<li>
+									<a href={s.href} rel="noopener">
+										<span class="label">{s.label}</span>
+										<Icon name="arrow-up-right" />
+									</a>
+								</li>
+							))}
+						</ul>
+					) : (
+						<p class="pending">Contact details are coming soon.</p>
+					)
+				}
+			</div>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.steps {
+		display: grid;
+		gap: 0;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		max-width: 52rem;
+	}
+	.steps li {
+		display: grid;
+		grid-template-columns: 3.5rem 1fr;
+		gap: 1.5rem;
+		padding-block: 2.25rem;
+		border-top: 1px solid var(--ea-line);
+		scroll-margin-top: 5rem;
+	}
+	.steps li:first-child {
+		border-top: 0;
+		padding-top: 0;
+	}
+	.n {
+		display: grid;
+		place-items: center;
+		width: 3rem;
+		height: 3rem;
+		border-radius: 50%;
+		background: var(--ea-tropical-teal);
+		font-family: var(--font-serif);
+		font-size: 1.5rem;
+		font-weight: 500;
+		color: var(--ea-ink);
+	}
+	.steps h2 {
+		margin-bottom: 0.5rem;
+		font-size: var(--step-2);
+	}
+	.steps p {
+		color: var(--text-muted);
+		max-width: 40rem;
+		margin-bottom: 1.25rem;
+	}
+
+	.contact {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 3rem;
+		align-items: center;
+	}
+	.channels ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.channels a {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 1.25rem 0;
+		border-bottom: 1px solid color-mix(in srgb, var(--ea-cream) 18%, transparent);
+		text-decoration: none;
+		font-size: var(--step-1);
+	}
+	.channels a:hover .label {
+		text-decoration: underline;
+		text-decoration-color: var(--ea-tropical-teal);
+	}
+	.label {
+		font-weight: 600;
+	}
+	.pending {
+		color: var(--text-muted);
+	}
+	@media (max-width: 44rem) {
+		.steps li {
+			grid-template-columns: 1fr;
+			gap: 1rem;
+		}
+		.contact {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

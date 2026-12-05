@@ -1,0 +1,403 @@
+---
+import { site } from '../data/site';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import EventCard from '../components/EventCard.astro';
+import { getEvents } from '../lib/events';
+
+const { upcoming } = await getEvents();
+const next = upcoming.slice(0, 3);
+
+const principles = [
+	{
+		title: 'Prioritisation',
+		text: 'Resources are limited, so we ask which options do the most good, not just whether something does good at all.',
+	},
+	{
+		title: 'Impartial altruism',
+		text: 'Everyone’s interests count equally, whoever and wherever they are, including people far away and generations not yet born.',
+	},
+	{
+		title: 'Open truth-seeking',
+		text: 'We follow the evidence, stay ready to change our minds and take unusual ideas seriously.',
+	},
+	{
+		title: 'Collaborative spirit',
+		text: 'Doing good is a shared project. We work with honesty and integrity, and with respect for people who see things differently.',
+	},
+];
+
+const causes = [
+	{
+		title: 'Global health and development',
+		text: 'Some charities save a life for a few thousand dollars, hundreds of times more cost-effectively than the average.',
+	},
+	{
+		title: 'Animal welfare',
+		text: 'Billions of animals live in factory farms. Relatively small investments can improve conditions for very many of them.',
+	},
+	{
+		title: 'Reducing global catastrophic risks',
+		text: 'Pandemics and advanced AI could affect everyone alive and everyone to come. Few people work on these risks.',
+	},
+];
+
+const offers = [
+	{
+		title: 'Introductory Program',
+		text: 'An eight-week reading and discussion group covering the core ideas of effective altruism, run in small groups.',
+		href: '/get-involved/#program',
+	},
+	{
+		title: 'Meetups and talks',
+		text: 'Regular socials, talks and workshops where you can meet people who care about doing good well.',
+		href: '/events/',
+	},
+	{
+		title: 'Career conversations',
+		text: 'One-to-one chats to help you think through how to have more impact with your career.',
+		href: '/get-involved/#careers',
+	},
+];
+---
+
+<Base>
+	<section class="hero">
+		<div class="container hero-grid">
+			<div>
+				<span class="eyebrow">Effective Altruism Kazakhstan</span>
+				<h1>How can we do the most good?</h1>
+				<p class="lede">
+					We are a community in Kazakhstan that uses evidence and careful reasoning to find the best ways to help
+					others, and puts them into practice in our careers, our giving and our everyday choices.
+				</p>
+				<div class="actions">
+					<a class="btn btn-primary" href="/get-involved/">Get involved <Icon name="arrow-right" /></a>
+					<a class="btn btn-ghost" href="/about/">What is effective altruism?</a>
+				</div>
+			</div>
+			<img class="hero-symbol" src="/brand/ea-symbol.svg" alt="" width="260" height="408" />
+		</div>
+	</section>
+
+	<section class="section principles" aria-labelledby="principles-title">
+		<div class="container">
+			<div class="section-head">
+				<span class="eyebrow">Our principles</span>
+				<h2 id="principles-title">A question, not an ideology</h2>
+				<p class="lede">
+					Effective altruism is a project: working out how to help others as much as we can, and acting on what we
+					find. These principles guide how we approach it.
+				</p>
+			</div>
+			<ol class="principle-list">
+				{
+					principles.map((p, i) => (
+						<li>
+							<span class="num">{String(i + 1).padStart(2, '0')}</span>
+							<h3>{p.title}</h3>
+							<p>{p.text}</p>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+	</section>
+
+	<section class="section on-dark causes" aria-labelledby="causes-title">
+		<div class="container">
+			<div class="section-head">
+				<span class="eyebrow">Where we focus</span>
+				<h2 id="causes-title">Problems that are large, neglected and solvable</h2>
+				<p class="lede">
+					People in the community work on many problems. These are three where careful thinking suggests extra
+					effort can go a long way.
+				</p>
+			</div>
+			<div class="cause-grid">
+				{
+					causes.map((c) => (
+						<article class="cause">
+							<h3>{c.title}</h3>
+							<p>{c.text}</p>
+						</article>
+					))
+				}
+			</div>
+			<a class="more" href="/about/#causes">More about cause areas <Icon name="arrow-right" /></a>
+		</div>
+	</section>
+
+	<section class="section" aria-labelledby="offers-title">
+		<div class="container">
+			<div class="section-head">
+				<span class="eyebrow">What we do</span>
+				<h2 id="offers-title">Ways to take part in Kazakhstan</h2>
+			</div>
+			<div class="offer-grid">
+				{
+					offers.map((o) => (
+						<a class="offer" href={o.href}>
+							<h3>{o.title}</h3>
+							<p>{o.text}</p>
+							<span class="offer-link">
+								Learn more <Icon name="arrow-right" />
+							</span>
+						</a>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="section events" aria-labelledby="events-title">
+		<div class="container">
+			<div class="section-head row">
+				<div>
+					<span class="eyebrow">Events</span>
+					<h2 id="events-title">Come along</h2>
+				</div>
+				<a class="btn btn-ghost" href="/events/">All events</a>
+			</div>
+			{
+				next.length > 0 ? (
+					<div class="event-list">
+						{next.map((e) => (
+							<EventCard event={e} />
+						))}
+					</div>
+				) : (
+					<p class="empty">
+						Our first events are being planned. Follow us on{' '}
+						<a href={site.contact.telegram} rel="noopener">Telegram</a> or{' '}
+						<a href={site.contact.instagram} rel="noopener">Instagram</a> (@eakazakhstan) to hear about them first.
+					</p>
+				)
+			}
+		</div>
+	</section>
+
+	<section class="quote-band">
+		<div class="container">
+			<blockquote>
+				<p>
+					Effective altruism is about using evidence and reason to figure out how to benefit others as much as
+					possible, and taking action on that basis.
+				</p>
+			</blockquote>
+		</div>
+	</section>
+
+	<section class="section cta on-dark" aria-labelledby="cta-title">
+		<div class="container cta-inner">
+			<h2 id="cta-title">Start with a conversation</h2>
+			<p class="lede">
+				Whether you’re a student, a professional or simply curious, we’d love to meet you. No background or
+				commitment needed.
+			</p>
+			<div class="actions">
+				<a class="btn btn-primary" href="/get-involved/#join">Join the community <Icon name="arrow-right" /></a>
+				<a class="btn btn-ghost" href="/about/">Read the basics</a>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.hero {
+		padding-block: clamp(3.5rem, 9vw, 7.5rem) clamp(3rem, 7vw, 6rem);
+		overflow: hidden;
+	}
+	.hero-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+		gap: 3rem;
+	}
+	.hero h1 {
+		max-width: 14ch;
+		margin-bottom: 1.5rem;
+	}
+	.hero-symbol {
+		width: clamp(10rem, 18vw, 16rem);
+		height: auto;
+		margin-right: clamp(0rem, 4vw, 4rem);
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-top: 2rem;
+	}
+
+	.section-head {
+		margin-bottom: clamp(2rem, 4vw, 3.5rem);
+		max-width: 46rem;
+	}
+	.section-head.row {
+		display: flex;
+		align-items: end;
+		justify-content: space-between;
+		gap: 1.5rem;
+		max-width: none;
+	}
+	.section-head.row h2 {
+		margin: 0;
+	}
+
+	.principles {
+		background: var(--ea-sand);
+	}
+	.principle-list {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 2rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.principle-list li {
+		padding-top: 1.25rem;
+		border-top: 2px solid var(--ea-ink);
+	}
+	.num {
+		display: block;
+		margin-bottom: 1.25rem;
+		font-family: var(--font-serif);
+		font-size: var(--step-2);
+		color: var(--ea-dark-teal);
+	}
+	.principle-list p {
+		margin: 0;
+		color: var(--text-muted);
+	}
+
+	.cause-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.25rem;
+	}
+	.cause {
+		padding: 2rem;
+		border-radius: var(--radius);
+		background: color-mix(in srgb, var(--ea-cream) 6%, transparent);
+		border: 1px solid color-mix(in srgb, var(--ea-cream) 14%, transparent);
+	}
+	.cause h3 {
+		font-family: var(--font-serif);
+		font-size: var(--step-2);
+		font-weight: 500;
+	}
+	.cause p {
+		margin: 0;
+		color: var(--text-muted);
+	}
+	.more {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin-top: 2rem;
+		font-weight: 600;
+	}
+
+	.offer-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.25rem;
+	}
+	.offer {
+		display: flex;
+		flex-direction: column;
+		padding: 2rem;
+		border-radius: var(--radius);
+		background: #fff;
+		border: 1px solid var(--ea-line);
+		color: var(--ea-ink);
+		text-decoration: none;
+		transition:
+			border-color 0.15s ease,
+			transform 0.15s ease;
+	}
+	.offer:hover {
+		border-color: var(--ea-tropical-teal);
+		transform: translateY(-2px);
+	}
+	.offer p {
+		color: var(--text-muted);
+		flex: 1;
+	}
+	.offer-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-weight: 600;
+		font-size: var(--step--1);
+		color: var(--ea-dark-teal);
+	}
+
+	.events {
+		padding-top: 0;
+	}
+	.event-list {
+		display: grid;
+		gap: 1rem;
+	}
+	.empty {
+		padding: 2rem;
+		border: 1.5px dashed var(--ea-line);
+		border-radius: var(--radius);
+		color: var(--text-muted);
+	}
+
+	.quote-band {
+		padding-block: clamp(3rem, 6vw, 5rem);
+		border-top: 1px solid var(--ea-line);
+	}
+	blockquote {
+		margin: 0 auto;
+		max-width: 52rem;
+		text-align: center;
+	}
+	blockquote p {
+		margin: 0;
+		font-family: var(--font-serif);
+		font-style: italic;
+		font-size: var(--step-3);
+		line-height: 1.2;
+	}
+
+	.cta-inner {
+		text-align: center;
+	}
+	.cta-inner .lede {
+		margin-inline: auto;
+	}
+	.cta-inner .actions {
+		justify-content: center;
+	}
+
+	@media (max-width: 60rem) {
+		.principle-list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.cause-grid,
+		.offer-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+	@media (max-width: 44rem) {
+		.hero-grid {
+			grid-template-columns: 1fr;
+		}
+		.hero-symbol {
+			display: none;
+		}
+		.principle-list {
+			grid-template-columns: 1fr;
+		}
+		.section-head.row {
+			flex-direction: column;
+			align-items: start;
+		}
+	}
+</style>

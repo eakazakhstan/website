@@ -1,0 +1,215 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+
+const reading = [
+	{ title: 'Introduction to effective altruism', by: 'effectivealtruism.org', href: 'https://www.effectivealtruism.org/articles/introduction-to-effective-altruism' },
+	{ title: 'The Introductory EA Program', by: 'EA Virtual Programs', href: 'https://www.effectivealtruism.org/virtual-programs' },
+	{ title: 'Career guide', by: '80,000 Hours', href: 'https://80000hours.org/career-guide/' },
+	{ title: 'Top charities', by: 'GiveWell', href: 'https://www.givewell.org/charities/top-charities' },
+	{ title: 'The 10% Pledge', by: 'Giving What We Can', href: 'https://www.givingwhatwecan.org/pledge' },
+	{ title: 'EA Forum', by: 'Centre for Effective Altruism', href: 'https://forum.effectivealtruism.org/' },
+];
+---
+
+<Base title="What is effective altruism?" description="An introduction to effective altruism: what it is, the principles behind it and the problems people in the community work on.">
+	<PageHeader
+		eyebrow="About"
+		title="What is effective altruism?"
+		lede="Effective altruism is a research field and a practical community. It aims to find the best ways to help others and to put them into practice."
+	/>
+
+	<div class="container layout">
+		<aside class="toc" aria-label="On this page">
+			<p class="toc-title">On this page</p>
+			<ul>
+				<li><a href="#idea">The core idea</a></li>
+				<li><a href="#principles">Principles</a></li>
+				<li><a href="#causes">Cause areas</a></li>
+				<li><a href="#action">Taking action</a></li>
+				<li><a href="#group">About our group</a></li>
+				<li><a href="#reading">Further reading</a></li>
+			</ul>
+		</aside>
+
+		<article class="prose">
+			<h2 id="idea">The core idea</h2>
+			<p>
+				Most of us want to make a difference. But some ways of helping achieve far more than others, often by a
+				factor of ten or a hundred. Effective altruism asks a simple question: <em
+					>given the time and money we have, how can we do the most good?</em
+				>
+			</p>
+			<p>
+				Answering it means comparing options honestly, using the best evidence available and being willing to
+				change direction when we learn something new. It is a question rather than a fixed set of answers, and
+				people in the community often disagree about where it leads.
+			</p>
+
+			<h2 id="principles">Principles</h2>
+			<ul>
+				<li><strong>Prioritisation.</strong> Look for the options that do the most good with the resources available.</li>
+				<li><strong>Impartial altruism.</strong> Give equal weight to everyone’s interests, whoever and wherever they are.</li>
+				<li><strong>Open truth-seeking.</strong> Follow the evidence, update in response to it and take uncomfortable ideas seriously.</li>
+				<li><strong>Collaborative spirit.</strong> Act with honesty, integrity and kindness towards one another and the wider world.</li>
+			</ul>
+
+			<h2 id="causes">Cause areas</h2>
+			<p>
+				To find promising problems, people often ask how <strong>large</strong> a problem is, how <strong>neglected</strong> it is and how <strong>tractable</strong> it is. Some areas that score well:
+			</p>
+			<ul>
+				<li>
+					<strong>Global health and development.</strong> Distributing malaria nets, vitamin A supplements and
+					vaccine incentives are among the most cost-effective ways known to save and improve lives.
+				</li>
+				<li>
+					<strong>Animal welfare.</strong> Corporate campaigns and alternative proteins can reduce the suffering of
+					billions of animals in industrial farming.
+				</li>
+				<li>
+					<strong>Global catastrophic risks.</strong> Work on pandemic preparedness and the safe development of
+					advanced AI aims to protect both people alive today and future generations.
+				</li>
+			</ul>
+			<p>
+				Other areas include improving how institutions make decisions, and research to find causes we haven’t yet
+				considered.
+			</p>
+
+			<h2 id="action">Taking action</h2>
+			<p>People put these ideas into practice in many ways:</p>
+			<ul>
+				<li><strong>Careers.</strong> Choosing work that helps tackle pressing problems.</li>
+				<li><strong>Giving.</strong> Donating to highly effective charities, often a fixed share of income.</li>
+				<li><strong>Community.</strong> Helping others learn about these ideas and supporting each other’s work.</li>
+			</ul>
+
+			<h2 id="group">About our group</h2>
+			<p>
+				Effective Altruism Kazakhstan is a volunteer-run local group. We bring together students, professionals
+				and anyone curious about doing good more effectively, and we connect people here with the global
+				effective altruism community.
+			</p>
+			<p>
+				<a class="btn btn-primary" href="/get-involved/">Get involved <Icon name="arrow-right" /></a>
+			</p>
+
+			<h2 id="reading">Further reading</h2>
+		</article>
+	</div>
+
+	<div class="container">
+		<ul class="reading">
+			{
+				reading.map((r) => (
+					<li>
+						<a href={r.href} rel="noopener">
+							<span class="r-by">{r.by}</span>
+							<span class="r-title">{r.title}</span>
+							<Icon name="arrow-up-right" />
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</Base>
+
+<style>
+	.layout {
+		display: grid;
+		grid-template-columns: 14rem minmax(0, 1fr);
+		gap: clamp(2rem, 6vw, 6rem);
+		padding-block: clamp(2.5rem, 5vw, 4rem) 1rem;
+	}
+	.toc {
+		position: sticky;
+		top: 6.5rem;
+		align-self: start;
+		padding-top: 2.5rem;
+	}
+	.toc-title {
+		font-size: var(--step--1);
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--text-muted);
+	}
+	.toc ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-left: 1.5px solid var(--ea-line);
+	}
+	.toc a {
+		display: block;
+		padding: 0.35rem 0 0.35rem 1rem;
+		font-size: var(--step--1);
+		color: var(--ea-ink);
+		text-decoration: none;
+	}
+	.toc a:hover {
+		color: var(--ea-dark-teal);
+		text-decoration: underline;
+		text-decoration-color: var(--ea-tropical-teal);
+	}
+	.prose h2 {
+		scroll-margin-top: 6rem;
+	}
+	.prose .btn {
+		color: var(--ea-ink);
+	}
+
+	.reading {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+		margin: 0 0 var(--section);
+		padding: 0;
+		list-style: none;
+	}
+	.reading a {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		height: 100%;
+		padding: 1.5rem 3rem 1.5rem 1.5rem;
+		background: #fff;
+		border: 1px solid var(--ea-line);
+		border-radius: var(--radius);
+		color: var(--ea-ink);
+		text-decoration: none;
+	}
+	.reading a:hover {
+		border-color: var(--ea-tropical-teal);
+	}
+	.reading :global(svg) {
+		position: absolute;
+		top: 1.5rem;
+		right: 1.25rem;
+		color: var(--ea-dark-teal);
+	}
+	.r-by {
+		font-size: 0.8125rem;
+		font-weight: 600;
+		color: var(--text-muted);
+	}
+	.r-title {
+		font-weight: 600;
+	}
+
+	@media (max-width: 52rem) {
+		.layout {
+			grid-template-columns: 1fr;
+		}
+		.toc {
+			display: none;
+		}
+		.reading {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
