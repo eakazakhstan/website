@@ -7,10 +7,10 @@ export const site = {
 	shortName: 'EA Kazakhstan',
 	description:
 		'A community in Kazakhstan using evidence and careful reasoning to find the best ways to help others, and putting them into practice.',
-	url: 'https://eakazakhstan.org', // TODO: confirm production domain
+	url: 'https://eakazakhstan.org',
 
 	contact: {
-		email: '', // e.g. 'hello@eakazakhstan.org'
+		email: 'hello@eakazakhstan.org',
 		telegram: 'https://t.me/eakazakhstan',
 		instagram: 'https://www.instagram.com/eakazakhstan/',
 		linkedin: '',

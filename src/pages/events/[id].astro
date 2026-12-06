@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import { site } from '../../data/site';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import { getEvents, formatFull } from '../../lib/events';
@@ -13,9 +14,35 @@ const { event } = Astro.props;
 const { title, date, endDate, city, venue, format, summary, registrationUrl } = event.data;
 const { Content } = await render(event);
 const isPast = (endDate ?? date).getTime() < Date.now();
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const place = {
+	'@type': 'Place',
+	name: venue && venue !== 'TBA' ? venue : city,
+	address: { '@type': 'PostalAddress', addressLocality: city, addressCountry: 'KZ' },
+};
+const virtual = { '@type': 'VirtualLocation', url: registrationUrl ?? pageUrl };
+const eventSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'Event',
+	name: title,
+	description: summary,
+	url: pageUrl,
+	startDate: date.toISOString(),
+	endDate: endDate?.toISOString(),
+	eventStatus: 'https://schema.org/EventScheduled',
+	eventAttendanceMode: {
+		'In person': 'https://schema.org/OfflineEventAttendanceMode',
+		Online: 'https://schema.org/OnlineEventAttendanceMode',
+		Hybrid: 'https://schema.org/MixedEventAttendanceMode',
+	}[format],
+	location: format === 'Online' ? virtual : format === 'Hybrid' ? [place, virtual] : place,
+	organizer: { '@type': 'Organization', name: site.name, url: site.url },
+	isAccessibleForFree: true,
+};
 ---
 
-<Base title={title} description={summary}>
+<Base title={title} description={summary} ogType="article" jsonLd={eventSchema}>
 	<article>
 		<header class="head">
 			<div class="container">

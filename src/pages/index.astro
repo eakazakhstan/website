@@ -1,5 +1,5 @@
 ---
-import { site } from '../data/site';
+import { site, activeSocials } from '../data/site';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import EventCard from '../components/EventCard.astro';
@@ -59,9 +59,21 @@ const offers = [
 		href: '/get-involved/#careers',
 	},
 ];
+const organization = {
+	'@context': 'https://schema.org',
+	'@type': 'Organization',
+	name: site.name,
+	alternateName: site.shortName,
+	url: site.url,
+	logo: new URL('/apple-touch-icon.png', site.url).href,
+	description: site.description,
+	email: site.contact.email || undefined,
+	sameAs: activeSocials.map((s) => s.href),
+	areaServed: { '@type': 'Country', name: 'Kazakhstan' },
+};
 ---
 
-<Base>
+<Base jsonLd={organization}>
 	<section class="hero">
 		<div class="container hero-grid">
 			<div>
