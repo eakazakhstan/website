@@ -50,7 +50,7 @@ const offers = [
 	},
 	{
 		title: 'Meetups and talks',
-		text: 'Regular socials, talks and workshops where you can meet people who care about doing good well.',
+		text: `Socials, talks and workshops in ${site.city}, starting with our first meetups in ${site.launch}.`,
 		href: '/events/',
 	},
 	{
@@ -70,6 +70,10 @@ const organization = {
 	email: site.contact.email || undefined,
 	sameAs: activeSocials.map((s) => s.href),
 	areaServed: { '@type': 'Country', name: 'Kazakhstan' },
+	location: {
+		'@type': 'Place',
+		address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: 'KZ' },
+	},
 };
 ---
 
@@ -77,11 +81,12 @@ const organization = {
 	<section class="hero">
 		<div class="container hero-grid">
 			<div>
-				<span class="eyebrow">Effective Altruism Kazakhstan</span>
+				<span class="eyebrow">Launching in {site.city} · {site.launch}</span>
 				<h1>How can we do the most good?</h1>
 				<p class="lede">
-					We are a community in Kazakhstan that uses evidence and careful reasoning to find the best ways to help
-					others, and puts them into practice in our careers, our giving and our everyday choices.
+					We’re starting an effective altruism community in {site.city}, Kazakhstan: people using evidence and careful
+					reasoning to find the best ways to help others, and putting them into practice in their careers, giving
+					and everyday choices. Our first meetups are planned for {site.launch}.
 				</p>
 				<div class="actions">
 					<a class="btn btn-primary" href="/get-involved/">Get involved <Icon name="arrow-right" /></a>
@@ -180,7 +185,7 @@ const organization = {
 					</div>
 				) : (
 					<p class="empty">
-						Our first events are being planned. Follow us on{' '}
+						Our first events in {site.city} are being planned. Follow us on{' '}
 						<a href={site.contact.telegram} target="_blank" rel="noopener noreferrer">Telegram</a> or{' '}
 						<a href={site.contact.instagram} target="_blank" rel="noopener noreferrer">Instagram</a> (@eakazakhstan) to hear about them first.
 					</p>

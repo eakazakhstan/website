@@ -40,9 +40,46 @@ const steps = [
 		action: { label: 'Giving What We Can', href: 'https://www.givingwhatwecan.org/', external: true },
 	},
 ];
+
+const faqs = [
+	{
+		q: 'When does the group start?',
+		a: `We’re planning our first meetups in ${site.city} for ${site.launch}. Follow us on Telegram or email ${site.contact.email} to hear the dates first.`,
+	},
+	{
+		q: 'Where will you meet?',
+		a: `Our first events will be in ${site.city}. If you’re elsewhere in Kazakhstan, you can take the Introductory Program online from anywhere.`,
+	},
+	{
+		q: 'Do I need to know about effective altruism already?',
+		a: 'No. Most people start out curious and learn as they go. You don’t need any background, and you don’t need to agree with everything to join in.',
+	},
+	{
+		q: 'Does it cost anything?',
+		a: 'No. The Introductory Program is free, and our events will be free too.',
+	},
+	{
+		q: 'Can I help start the group?',
+		a: `Yes, we’d love that. If you’d like to help organise, give a talk or partner with us, email ${site.contact.email}.`,
+	},
+];
+
+const faqSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: faqs.map((f) => ({
+		'@type': 'Question',
+		name: f.q,
+		acceptedAnswer: { '@type': 'Answer', text: f.a },
+	})),
+};
 ---
 
-<Base title="Get involved" description="Ways to get involved with Effective Altruism Kazakhstan: join the community, take the Introductory Program, attend events and plan an impactful career.">
+<Base
+	title="Get involved"
+	description={`Ways to get involved with Effective Altruism Kazakhstan, launching in ${site.city} in ${site.launch}: follow our first events, take the Introductory Program and plan an impactful career.`}
+	jsonLd={faqSchema}
+>
 	<PageHeader
 		eyebrow="Get involved"
 		title="Find your way in"
@@ -73,6 +110,23 @@ const steps = [
 					))
 				}
 			</ol>
+		</div>
+	</section>
+
+	<section class="section faq-section" id="faq" aria-labelledby="faq-title">
+		<div class="container">
+			<span class="eyebrow">FAQ</span>
+			<h2 id="faq-title">Common questions</h2>
+			<dl class="faq">
+				{
+					faqs.map((f) => (
+						<div>
+							<dt>{f.q}</dt>
+							<dd>{f.a}</dd>
+						</div>
+					))
+				}
+			</dl>
 		</div>
 	</section>
 
@@ -159,6 +213,28 @@ const steps = [
 		margin-bottom: 1.25rem;
 	}
 
+	.faq-section {
+		background: var(--ea-sand);
+		border-top: 1px solid var(--ea-line);
+	}
+	.faq {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 2rem 3rem;
+		margin: 2rem 0 0;
+		max-width: 64rem;
+	}
+	.faq dt {
+		margin-bottom: 0.5rem;
+		font-family: var(--font-serif);
+		font-size: var(--step-1);
+		font-weight: 500;
+	}
+	.faq dd {
+		margin: 0;
+		color: var(--text-muted);
+	}
+
 	.contact {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -195,7 +271,8 @@ const steps = [
 			grid-template-columns: 1fr;
 			gap: 1rem;
 		}
-		.contact {
+		.contact,
+		.faq {
 			grid-template-columns: 1fr;
 		}
 	}

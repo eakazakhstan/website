@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
 
 const reading = [
 	{ title: 'Introduction to effective altruism', by: 'effectivealtruism.org', href: 'https://www.effectivealtruism.org/articles/introduction-to-effective-altruism' },
@@ -88,9 +89,9 @@ const reading = [
 
 			<h2 id="group">About our group</h2>
 			<p>
-				Effective Altruism Kazakhstan is a volunteer-run local group. We bring together students, professionals
-				and anyone curious about doing good more effectively, and we connect people here with the global
-				effective altruism community.
+				Effective Altruism Kazakhstan is a new, volunteer-run local group based in {site.city}, launching in
+				{site.launch}. We plan to bring together students, professionals and anyone curious about doing good more
+				effectively, and to connect people here with the global effective altruism community.
 			</p>
 			<p>
 				<a class="btn btn-primary" href="/get-involved/">Get involved <Icon name="arrow-right" /></a>
