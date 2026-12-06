@@ -6,7 +6,7 @@ export const site = {
 	name: 'Effective Altruism Kazakhstan',
 	shortName: 'EA Kazakhstan',
 	description:
-		'A new effective altruism group in Astana, Kazakhstan, launching in 2027. We use evidence and careful reasoning to find the best ways to help others, and put them into practice.',
+		'A new effective altruism group in Astana, Kazakhstan, launching in 2027: using evidence and careful reasoning to find the best ways to help others.',
 	url: 'https://eakazakhstan.org',
 	city: 'Astana',
 	launch: '2027', // update the site copy once the group has launched
